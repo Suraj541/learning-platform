@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A static learning platform with multi-agent style topic planning and legal resource discovery.">
+    <title>Learning Path Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Learning Path Lab home">
+          <span class="brand-mark">LP</span>
+          <span>Learning Path Lab</span>
+        </a>
+        <div class="policy-chip">Legal public sources only</div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Static GitHub Pages learning workspace</p>
+          <h1>Learn any topic from beginner to advanced in simple terms.</h1>
+          <p class="hero-text">
+            Enter a topic and the browser runs a lightweight agent workflow:
+            plan the path, research legal resources, explain clearly, verify the
+            result, and sketch ASCII diagrams where they help.
+          </p>
+        </div>
+        <form class="topic-panel" id="topicForm">
+          <label for="topicInput">Topic</label>
+          <div class="topic-controls">
+            <input id="topicInput" name="topic" type="text" autocomplete="off" placeholder="Example: neural networks, world history, guitar theory" required>
+            <button class="primary-button" type="submit">Generate Path</button>
+          </div>
+          <p class="fine-print">Search results link to source pages, official docs, public catalogs, and lawful platforms.</p>
+        </form>
+      </section>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace" aria-label="Learning path workspace">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Learning path</p>
+            <h2 id="pathTitle">Choose a topic to begin</h2>
+          </div>
+          <div class="status-pill" id="statusPill">Ready</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Learning levels">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-level="beginner">Beginner</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-level="intermediate">Intermediate</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-level="advanced">Advanced</button>
+        </div>
+
+        <div id="learningCards" class="learning-grid" aria-live="polite">
+          <article class="empty-state">
+            <h3>Your path will appear here</h3>
+            <p>Try a broad subject, a skill, or a specific concept. The agents will break it into levels and attach lawful resources.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="agent-panel" aria-label="Agent activity">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Agent activity</p>
+            <h2>Orchestration log</h2>
+          </div>
+          <button class="ghost-button" id="clearLogButton" type="button">Clear</button>
+        </div>
+        <ol class="agent-log" id="agentLog" aria-live="polite">
+          <li>Planner, Research, Explainer, Verifier, and Diagram agents are standing by.</li>
+        </ol>
+      </aside>
+
+      <section class="search-panel" aria-label="Resource search">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Resource discovery</p>
+            <h2>Find books, videos, papers, documents, and web references</h2>
+          </div>
+        </div>
+
+        <form class="search-controls" id="searchForm">
+          <label for="searchInput">Search query</label>
+          <input id="searchInput" name="search" type="text" placeholder="Search legal/public sources" autocomplete="off">
+          <fieldset>
+            <legend>Content type</legend>
+            <div class="filter-row">
+              <label><input type="checkbox" name="category" value="books" checked> Books</label>
+              <label><input type="checkbox" name="category" value="videos" checked> Videos</label>
+              <label><input type="checkbox" name="category" value="papers" checked> Papers/Documents</label>
+              <label><input type="checkbox" name="category" value="web" checked> Web</label>
+            </div>
+          </fieldset>
+          <button class="primary-button" type="submit">Search Sources</button>
+        </form>
+
+        <div id="searchState" class="search-state">Use the search box or generate a topic path to discover resources.</div>
+        <div id="resourceResults" class="resource-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="levelTemplate">
+      <article class="level-card">
+        <header>
+          <p class="level-label"></p>
+          <h3></h3>
+        </header>
+        <p class="summary"></p>
+        <div>
+          <h4>Key points</h4>
+          <ul class="key-points"></ul>
+        </div>
+        <div>
+          <h4>Next steps</h4>
+          <ul class="next-steps"></ul>
+        </div>
+        <div class="diagram-wrap">
+          <h4>ASCII diagram</h4>
+          <pre class="ascii-diagram"></pre>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
